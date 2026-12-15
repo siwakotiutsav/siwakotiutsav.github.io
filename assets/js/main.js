@@ -73,18 +73,27 @@
 		var $sidebar = $('#sidebar'),
 			$sidebar_inner = $sidebar.children('.inner');
 
-		// Inactive by default on <= large (enforced immediately + on breakpoint changes).
-			if (window.innerWidth <= 1280)
-				$sidebar.addClass('inactive');
-			else
-				$sidebar.removeClass('inactive');
+		function isDrawerMode() {
+			return window.innerWidth <= 980;
+		}
 
-			breakpoints.on('<=large', function() {
-				$sidebar.addClass('inactive');
+		function syncSidebarMode() {
+			if (isDrawerMode()) {
+				$sidebar.removeClass('inactive is-open');
+			} else {
+				$sidebar.removeClass('is-open inactive');
+			}
+		}
+
+		// Sync initial sidebar state (visible on desktop/laptop >980px, collapsed CSS drawer on <=980px).
+			syncSidebarMode();
+
+			breakpoints.on('<=medium', function() {
+				$sidebar.removeClass('inactive is-open');
 			});
 
-			breakpoints.on('>large', function() {
-				$sidebar.removeClass('inactive');
+			breakpoints.on('>medium', function() {
+				$sidebar.removeClass('is-open inactive');
 			});
 
 		// Hack: Workaround for Chrome/Android scrollbar position bug.
@@ -94,7 +103,7 @@
 					.appendTo($head);
 
 		// Toggle.
-			$('<a href="#sidebar" class="toggle">Toggle</a>')
+			$('<a href="#sidebar" class="toggle" aria-label="Toggle navigation menu">Toggle</a>')
 				.appendTo($sidebar)
 				.on('click', function(event) {
 
@@ -102,8 +111,11 @@
 						event.preventDefault();
 						event.stopPropagation();
 
-					// Toggle.
-						$sidebar.toggleClass('inactive');
+					// Toggle drawer on mobile/tablet (<=980px), or collapse sidebar on desktop (>980px).
+						if (isDrawerMode())
+							$sidebar.toggleClass('is-open');
+						else
+							$sidebar.toggleClass('inactive');
 
 				});
 
@@ -112,14 +124,18 @@
 			// Link clicks.
 				$sidebar.on('click', 'a', function(event) {
 
-					// >large? Bail.
-						if (breakpoints.active('>large'))
+					// Desktop (>980px)? Bail.
+						if (!isDrawerMode())
 							return;
 
 					// Vars.
 						var $a = $(this),
 							href = $a.attr('href'),
 							target = $a.attr('target');
+
+					// Ignore toggle button itself.
+						if ($a.hasClass('toggle'))
+							return;
 
 					// Prevent default.
 						event.preventDefault();
@@ -129,8 +145,8 @@
 						if (!href || href == '#' || href == '')
 							return;
 
-					// Hide sidebar.
-						$sidebar.addClass('inactive');
+					// Hide sidebar drawer.
+						$sidebar.removeClass('is-open');
 
 					// Redirect to href.
 						setTimeout(function() {
@@ -140,15 +156,15 @@
 							else
 								window.location.href = href;
 
-						}, 500);
+						}, 300);
 
 				});
 
 			// Prevent certain events inside the panel from bubbling.
 				$sidebar.on('click touchend touchstart touchmove', function(event) {
 
-					// >large? Bail.
-						if (breakpoints.active('>large'))
+					// Desktop (>980px)? Bail.
+						if (!isDrawerMode())
 							return;
 
 					// Prevent propagation.
@@ -159,12 +175,12 @@
 			// Hide panel on body click/tap.
 				$body.on('click touchend', function(event) {
 
-					// >large? Bail.
-						if (breakpoints.active('>large'))
+					// Desktop (>980px)? Bail.
+						if (!isDrawerMode())
 							return;
 
-					// Deactivate.
-						$sidebar.addClass('inactive');
+					// Close drawer.
+						$sidebar.removeClass('is-open');
 
 				});
 
@@ -185,8 +201,8 @@
 
 						var x, y;
 
-						// <=large? Bail.
-							if (breakpoints.active('<=large')) {
+						// <=980px? Bail.
+							if (isDrawerMode()) {
 
 								$sidebar_inner
 									.data('locked', 0)
