@@ -73,7 +73,12 @@
 		var $sidebar = $('#sidebar'),
 			$sidebar_inner = $sidebar.children('.inner');
 
-		// Inactive by default on <= large.
+		// Inactive by default on <= large (enforced immediately + on breakpoint changes).
+			if (window.innerWidth <= 1280)
+				$sidebar.addClass('inactive');
+			else
+				$sidebar.removeClass('inactive');
+
 			breakpoints.on('<=large', function() {
 				$sidebar.addClass('inactive');
 			});
