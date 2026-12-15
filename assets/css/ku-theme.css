@@ -268,6 +268,52 @@ ul.actions li {
 	object-fit: cover;
 }
 
+/* Quick Navigation Shortcut Grid ("Explore the Site") */
+.quick-nav-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.9rem;
+	margin: 0.5rem 0 0 0;
+}
+
+.quick-nav-item {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 1.05rem 1.15rem;
+	background: var(--surface-alt);
+	border: 1px solid var(--border);
+	border-left: 3px solid var(--ku-blue);
+	border-radius: 0.4em;
+	border-bottom: 1px solid var(--border) !important;
+	text-decoration: none;
+	color: var(--text) !important;
+	transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.quick-nav-item:hover,
+.quick-nav-item:focus-visible {
+	background: var(--ku-blue-tint);
+	border-color: var(--ku-blue) !important;
+	transform: translateY(-2px);
+}
+
+.quick-nav-title {
+	font-family: "Roboto Slab", serif;
+	font-size: 1em;
+	font-weight: 700;
+	color: var(--ku-blue);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.quick-nav-desc {
+	font-size: 0.85em;
+	line-height: 1.45;
+	color: var(--text-muted);
+}
+
 /* Homepage Hero Banner (explicit desktop / tablet / mobile responsiveness) */
 #banner.home-banner {
 	display: flex;
@@ -297,11 +343,16 @@ ul.actions li {
 }
 
 .banner-portrait-card img {
+	display: block;
 	width: 190px;
+	height: 190px;
 	max-width: 100%;
+	flex-shrink: 0;
 	aspect-ratio: 1 / 1;
 	border-radius: 50%;
 	object-fit: cover;
+	object-position: center top;
+	background: #ffffff;
 	border: 4px solid var(--ku-blue);
 	box-shadow: 0 10px 28px rgba(0, 81, 186, 0.14);
 	margin-bottom: 1rem;
@@ -1270,10 +1321,18 @@ body.dark-mode .box {
    Tablet & Mobile Responsive Fixes
    ========================================================================== */
 
+/* Keep desktop sidebar open with zero flash while HTML defaults to .inactive for mobile */
+@media screen and (min-width: 1281px) {
+	body.is-preload #sidebar.inactive {
+		margin-left: 0;
+	}
+}
+
 /* Tablet & Portrait Orientation (fixes iPad portrait + landscape <=1100px) */
 @media screen and (max-width: 1280px) {
 	body.is-preload #sidebar {
 		display: block !important;
+		transition: none !important;
 	}
 
 	#header {
@@ -1309,7 +1368,8 @@ body.dark-mode .box {
 	}
 
 	.banner-portrait-card img {
-		width: 110px;
+		width: 112px;
+		height: 112px;
 		margin-bottom: 0;
 		flex-shrink: 0;
 	}
@@ -1334,6 +1394,10 @@ body.dark-mode .box {
 	.talk-grid,
 	.contact-layout {
 		grid-template-columns: 1fr;
+	}
+
+	.quick-nav-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	#header {
@@ -1376,33 +1440,34 @@ body.dark-mode .box {
 		text-align: left;
 	}
 
-	/* Cleaner mobile hamburger toggle button */
+	/* Cleaner, pixel-centered mobile hamburger toggle button */
 	#sidebar .toggle {
-		height: 4.25em;
-		line-height: 4.25em;
-		width: 4.5em;
-		text-indent: 5em;
+		height: 56px;
+		line-height: 56px;
+		width: 60px;
+		text-indent: 80px;
 	}
 
 	#sidebar .toggle:after {
 		background: var(--surface-alt);
 		border: 1px solid var(--border);
-		border-radius: 0.4em;
-		height: 2.8em;
-		width: 3.1em;
-		left: 0.85em;
-		top: 0.85em;
+		border-radius: 6px;
+		height: 36px;
+		width: 40px;
+		left: 10px;
+		top: 10px;
 		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 	}
 
 	#sidebar .toggle:before {
 		color: var(--ku-blue);
-		font-size: 1.15rem;
-		left: 0.85em;
-		top: 0.85em;
-		width: 3.1em;
-		height: 2.8em;
-		line-height: 2.8em;
+		font-size: 18px;
+		left: 10px;
+		top: 10px;
+		width: 40px;
+		height: 36px;
+		line-height: 36px;
+		text-align: center;
 		margin: 0 !important;
 	}
 
@@ -1413,12 +1478,13 @@ body.dark-mode .box {
 
 	.banner-portrait-card {
 		max-width: 100%;
-		padding: 1.1rem;
+		padding: 1.15rem;
 		gap: 1rem;
 	}
 
 	.banner-portrait-card img {
-		width: 84px;
+		width: 104px;
+		height: 104px;
 	}
 
 	/* Clean single-column Posts grid on mobile */
@@ -1491,8 +1557,18 @@ body.dark-mode .box {
 		text-align: center;
 	}
 
+	.banner-portrait-card img {
+		width: 132px;
+		height: 132px;
+		margin-bottom: 0.5rem;
+	}
+
 	.banner-portrait-card .portrait-links {
 		justify-content: center;
+	}
+
+	.quick-nav-grid {
+		grid-template-columns: 1fr;
 	}
 
 	ul.actions li .button {

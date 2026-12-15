@@ -13,8 +13,8 @@
 		<meta property="og:description" content="Research spanning astronomy &amp; astrophysics, AI and sleep foundation models, physics-informed machine learning, and future applications in medical physics." />
 		<meta property="og:type" content="website" />
 		<meta property="og:image" content="images/logo.png" />
-		<link rel="stylesheet" href="assets/css/editorial.css?v=2.3" />
-		<link rel="stylesheet" href="assets/css/ku-theme.css?v=2.3" />
+		<link rel="stylesheet" href="assets/css/editorial.css?v=2.4" />
+		<link rel="stylesheet" href="assets/css/ku-theme.css?v=2.4" />
 	</head>
 	<body class="is-preload">
 		<a class="skip-link" href="#main-content">Skip to main content</a>
@@ -91,7 +91,7 @@
 							</div>
 
 							<div class="banner-portrait-card">
-								<img src="images/logo.png" alt="Portrait of Utsav Siwakoti" />
+								<img src="images/logo.png" alt="Portrait of Utsav Siwakoti" width="600" height="600" />
 								<div class="portrait-meta">
 									<p class="portrait-affiliation">University of Kansas</p>
 									<p class="portrait-dept">Dept. of Physics &amp; Astronomy<br />KUMC AI Research Center Collaborator</p>
@@ -140,45 +140,36 @@
 							</div>
 						</section>
 
-						<!-- Site Sections Overview -->
-						<section>
+						<!-- Quick Navigation Shortcuts -->
+						<section id="explore">
 							<header class="major">
 								<h2>Explore the Site</h2>
 							</header>
-							<div class="posts">
-								<article>
-									<a href="research.html" class="image"><img src="images/ngc253/ngl.jpg" alt="Research in AI, sleep science, and astrophysics" /></a>
-									<h3>Research &amp; Publications</h3>
-									<p>Explore my evolving research journey—from DESI cosmology and JWST starburst galaxies to current work in sleep foundation models, physics-informed ML, and medical physics interests.</p>
-									<ul class="actions">
-										<li><a href="research.html" class="button">View Research</a></li>
-									</ul>
-								</article>
-								<article>
-									<a href="cv.html" class="image"><img src="images/ngc7293/akari_temp_mass_contour.jpg" alt="Academic CV, education, and publications" /></a>
-									<h3>Curriculum Vitae</h3>
-									<p>Structured academic CV covering education (KU, Kathmandu University, Tribhuvan University), selected 2026 publications, research and teaching roles, talks, service, and technical skills.</p>
-									<ul class="actions">
-										<li><a href="cv.html" class="button">View CV</a></li>
-									</ul>
-								</article>
-								<article>
-									<a href="education.html" class="image"><img src="images/ngc7293/iris_temp_mass_contour.png" alt="Physics teaching and course syllabi" /></a>
-									<h3>Education &amp; Teaching</h3>
-									<p>Course syllabi and teaching roles as a Graduate Teaching Assistant at KU (PHSX 114), Visiting Faculty at Kathmandu University (Biophysics &amp; General Physics), NRCC LaTeX workshops, and YouTube.</p>
-									<ul class="actions">
-										<li><a href="education.html" class="button">View Teaching</a></li>
-									</ul>
-								</article>
-								<article>
-									<a href="stellar.html" class="image"><img src="astrophotography/lunar-eclipse-solo.png" alt="Lunar eclipse astrophotography composite" /></a>
-									<h3>Astrophotography &amp; Outreach</h3>
-									<p>Night-sky photography stories (total lunar eclipse, Hubble transit, Venus &amp; Pleiades, Orion) and science outreach memories with NASO, NRCC, SGAC, and school astronomy clubs.</p>
-									<ul class="actions">
-										<li><a href="stellar.html" class="button">Astrophotography</a></li>
-										<li><a href="outreach.html" class="button">Outreach</a></li>
-									</ul>
-								</article>
+							<div class="quick-nav-grid" aria-label="Quick links to major sections">
+								<a href="research.html" class="quick-nav-item">
+									<span class="quick-nav-title"><i class="fas fa-microscope" aria-hidden="true"></i> Research</span>
+									<span class="quick-nav-desc">AI, sleep foundation models, physics-informed ML &amp; astrophysics</span>
+								</a>
+								<a href="research.html#publications" class="quick-nav-item">
+									<span class="quick-nav-title"><i class="fas fa-book-open" aria-hidden="true"></i> Publications</span>
+									<span class="quick-nav-desc">Peer-reviewed 2026 A&amp;A, AJ &amp; ApJ papers</span>
+								</a>
+								<a href="research.html#astronomy" class="quick-nav-item">
+									<span class="quick-nav-title"><i class="fas fa-project-diagram" aria-hidden="true"></i> Projects</span>
+									<span class="quick-nav-desc">DESI Tully-Fisher, JWST starbursts &amp; NGC 7293</span>
+								</a>
+								<a href="education.html" class="quick-nav-item">
+									<span class="quick-nav-title"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Teaching</span>
+									<span class="quick-nav-desc">KU, Kathmandu University &amp; NRCC course syllabi</span>
+								</a>
+								<a href="cv.html" class="quick-nav-item">
+									<span class="quick-nav-title"><i class="fas fa-file-alt" aria-hidden="true"></i> CV</span>
+									<span class="quick-nav-desc">Education, experience, talks, service &amp; skills</span>
+								</a>
+								<a href="contact.html" class="quick-nav-item">
+									<span class="quick-nav-title"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</span>
+									<span class="quick-nav-desc">Send a message or view academic profiles</span>
+								</a>
 							</div>
 						</section>
 
@@ -235,7 +226,7 @@
 			</div>
 
 			<!-- Sidebar -->
-			<div id="sidebar">
+			<div id="sidebar" class="inactive">
 				<div class="inner">
 
 					<!-- Identity -->
@@ -310,8 +301,8 @@
 		<script src="assets/js/browser.min.js"></script>
 		<script src="assets/js/breakpoints.min.js"></script>
 		<script src="assets/js/util.js"></script>
-		<script src="assets/js/editorial.js?v=2.3"></script>
-		<script src="assets/js/ku-site.js?v=2.3"></script>
+		<script src="assets/js/editorial.js?v=2.4"></script>
+		<script src="assets/js/ku-site.js?v=2.4"></script>
 
 	</body>
 </html>
