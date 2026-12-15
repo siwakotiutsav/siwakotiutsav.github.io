@@ -8,6 +8,13 @@
 (function () {
 	'use strict';
 
+	/* 0. Ensure is-preload is always cleared promptly (prevents hidden sidebar on slow loads) */
+	if (document.body.classList.contains('is-preload')) {
+		window.setTimeout(function () {
+			document.body.classList.remove('is-preload');
+		}, 120);
+	}
+
 	/* 1. Theme Toggle (Default: Editorial Light; Toggleable to Dark Mode) */
 	var body = document.body;
 	var storedTheme = null;
