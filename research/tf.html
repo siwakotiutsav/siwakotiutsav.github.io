@@ -1,10 +1,10 @@
 <!DOCTYPE HTML>
 <html lang="en">
 	<head>
-		<title>Tully-Fisher Systematic Bias Study | Utsav Siwakoti</title>
+		<title>DESI Tully-Fisher Systematic Uncertainties (A&amp;A 2026) | Utsav Siwakoti</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="M.Sc. thesis study investigating systematic uncertainties in DESI projected Tully-Fisher distance estimation using MUSE and PMAS integral field spectroscopy." />
+		<meta name="description" content="Published in Astronomy &amp; Astrophysics (Vol. 714, A325, 2026): Systematic Uncertainties on DESI Tully-Fisher Distances Constrained with Integral Field Spectroscopy by Utsav Siwakoti et al." />
 		<link rel="stylesheet" href="../assets/css/main.css" />
 		<link rel="stylesheet" href="../assets/css/custom.css" />
 	</head>
@@ -20,6 +20,7 @@
 						<a href="../index.html" class="logo"><strong>Utsav Siwakoti</strong> · Physics &amp; AI Research</a>
 						<div class="header-right">
 							<ul class="icons">
+								<li><a href="https://scholar.google.is/citations?user=NhTQVXQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="icon solid fa-graduation-cap" aria-label="Google Scholar"><span class="label">Google Scholar</span></a></li>
 								<li><a href="https://github.com/siwakotiutsav" target="_blank" rel="noopener noreferrer" class="icon brands fa-github" aria-label="GitHub"><span class="label">GitHub</span></a></li>
 								<li><a href="https://www.linkedin.com/in/siwakotiutsav/" target="_blank" rel="noopener noreferrer" class="icon brands fa-linkedin" aria-label="LinkedIn"><span class="label">LinkedIn</span></a></li>
 								<li><a href="https://www.researchgate.net/profile/Utsav-Siwakoti-2?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" class="icon solid fa-flask" aria-label="ResearchGate"><span class="label">ResearchGate</span></a></li>
@@ -38,76 +39,191 @@
 								<li><a href="../index.html">Home</a></li>
 								<li><a href="../research.html">Research</a></li>
 								<li><a href="../research.html#astronomy">Astronomy &amp; Astrophysics</a></li>
-								<li aria-current="page">Tully-Fisher Systematic Bias Study</li>
+								<li aria-current="page">DESI Tully-Fisher (A&amp;A 2026)</li>
 							</ul>
 
+							<span class="track-badge current">Published · Astronomy &amp; Astrophysics (2026)</span>
 							<header class="main">
-								<h1>Tully-Fisher Systematic Bias Study</h1>
+								<h1>Systematic Uncertainties on DESI Tully-Fisher Distances Constrained with Integral Field Spectroscopy</h1>
 							</header>
+
+							<p>
+								<strong>Authors:</strong> <strong>Utsav Siwakoti</strong>, Llu&iacute;s Galbany, Kelly A. Douglass, Ariel J. Amsellem, Benjamin A. Weaver, et al. (DESI Collaboration)
+							</p>
+
+							<ul class="actions">
+								<li><a href="https://www.aanda.org/articles/aa/pdf/2026/10/aa59638-26.pdf" target="_blank" rel="noopener noreferrer" class="button primary">Read Paper PDF (A&amp;A)</a></li>
+								<li><a href="https://doi.org/10.1051/0004-6361/202659638" target="_blank" rel="noopener noreferrer" class="button">DOI: 10.1051/0004-6361/202659638</a></li>
+								<li><a href="https://arxiv.org/abs/2608.26459" target="_blank" rel="noopener noreferrer" class="button">arXiv:2608.26459</a></li>
+							</ul>
 
 							<div class="meta-grid">
 								<div class="meta-item">
-									<strong>Institution</strong>
-									<span>Kathmandu University</span>
+									<strong>Journal</strong>
+									<span>Astronomy &amp; Astrophysics, Vol. 714, A325</span>
 								</div>
 								<div class="meta-item">
-									<strong>Program</strong>
-									<span>M.Sc. Physics Research Work</span>
+									<strong>Year</strong>
+									<span>2026 (Published)</span>
 								</div>
 								<div class="meta-item">
-									<strong>Timeline</strong>
-									<span>Jan 2022 – Aug 2023</span>
+									<strong>Survey Context</strong>
+									<span>DESI Peculiar Velocity (PV) Survey</span>
+								</div>
+								<div class="meta-item">
+									<strong>Origin</strong>
+									<span>M.Sc. Physics Thesis · Kathmandu University</span>
 								</div>
 							</div>
 
-							<h2>Overview</h2>
+							<!-- At-a-Glance Quantitative Findings -->
+							<div class="stat-grid" aria-label="Key quantitative results">
+								<div class="stat-card">
+									<span class="stat-value">215</span>
+									<span class="stat-label">Nearby IFS galaxies analyzed (PISCO &amp; AMUSING)</span>
+								</div>
+								<div class="stat-card">
+									<span class="stat-value">~28%</span>
+									<span class="stat-label">Show photometric–kinematic PA offset &gt; 10&deg;</span>
+								</div>
+								<div class="stat-card">
+									<span class="stat-value">2&times;</span>
+									<span class="stat-label">Larger distance dispersion in misaligned galaxies</span>
+								</div>
+								<div class="stat-card">
+									<span class="stat-value">~3.5%</span>
+									<span class="stat-label">Recommended global DESI-TF fractional uncertainty</span>
+								</div>
+							</div>
+
+							<h2>Scientific Motivation: Why Accurate Galaxy Distances Matter</h2>
 							<p>
-								This project investigates systematic uncertainties in distance measurements derived from the Tully-Fisher relation,
-								a key tool used in large-scale galaxy surveys such as the Dark Energy Spectroscopic Instrument (DESI). The analysis focuses
-								on the impact of potential misalignments between photometric and kinematic position angles in spiral galaxies, which may
-								introduce non-negligible biases in distance estimates.
+								Measuring accurate redshift-independent distances to galaxies is a cornerstone of modern observational cosmology.
+								While a galaxy&rsquo;s observed redshift combines cosmic expansion with its local gravitational motion (its
+								<em>peculiar velocity</em>), an independent distance measurement lets cosmologists separate the two. Mapping
+								peculiar velocities across tens of thousands of galaxies allows us to reconstruct the distribution of dark matter
+								in the nearby universe, measure the growth rate of cosmic structure, constrain the Hubble constant, and test
+								general relativity on cosmological scales.
+							</p>
+							<p>
+								Because cosmological constraints rely on subtle statistical patterns across enormous samples, even small
+								systematic errors in individual galaxy distances can propagate into biased cosmological inferences unless they
+								are carefully measured and incorporated into survey error budgets.
 							</p>
 
 							<hr class="major" />
 
-							<h2>Research Focus</h2>
+							<h2>The Tully-Fisher Relation &amp; Connection to DESI</h2>
+							<p>
+								The <strong>Tully-Fisher (TF) relation</strong> is an empirical scaling law linking a spiral galaxy&rsquo;s
+								intrinsic luminosity to its maximum rotational velocity: faster-rotating spiral galaxies are intrinsically more
+								luminous. Comparing a galaxy&rsquo;s inferred intrinsic luminosity with its observed apparent brightness yields
+								a direct distance estimate.
+							</p>
+							<p>
+								The <strong>Dark Energy Spectroscopic Instrument (DESI) Peculiar Velocity (PV) Survey</strong> is applying the
+								Tully-Fisher relation at unprecedented scale, targeting roughly <strong>53,000 spiral galaxies</strong>. To
+								measure rotational velocities efficiently with fiber spectroscopy, DESI places off-center spectroscopic fibers
+								along each galaxy&rsquo;s major axis using <em>photometric position angles (PAs)</em> derived from imaging
+								(specifically <code>tractor</code> photometry in the Siena Galaxy Atlas, SGA-2020). However, if a galaxy&rsquo;s
+								optical light distribution (photometric axis) does not align with the true axis of gas and stellar rotation
+								(kinematic axis)—for example due to bars, spiral arms, warps, or tidal interactions—off-axis fiber placement can
+								underestimate the projected rotation speed and systematically bias the resulting Tully-Fisher distance.
+							</p>
+
+							<hr class="major" />
+
+							<h2>Methodology Overview</h2>
+							<p>
+								To quantify this systematic effect directly, we analyzed a curated sample of <strong>215 nearby spiral galaxies</strong>
+								observed with <strong>Integral Field Spectroscopy (IFS)</strong> from the <strong>PISCO</strong> (PMAS) and
+								<strong>AMUSING</strong> (MUSE) surveys. Because IFS captures a full 2D velocity field across each galaxy, it
+								provides ground-truth rotational kinematics that single-fiber observations cannot measure directly.
+							</p>
 							<ul>
-								<li>Evaluate the accuracy of photometric-based position angles used in DESI fibre placements.</li>
-								<li>Use integral field spectroscopy (IFS) data to extract kinematic properties of nearby galaxies.</li>
-								<li>Compare distances derived using photometric vs. kinematic Tully-Fisher parameters.</li>
-								<li>Quantify systematic biases and identify galaxy subsets where photometric assumptions break down.</li>
+								<li><strong>Velocity Extraction at DESI Scale:</strong> Maximum rotational velocities were evaluated at <code>0.4 R<sub>26</sub></code> to match the exact radial placement convention used by the DESI-PV survey.</li>
+								<li><strong>Kinematic vs. Photometric Geometry:</strong> True kinematic position angles were extracted from 2D velocity fields using <code>PaFit</code> (Cappellari Software), and compared against baseline SGA-2020 <code>tractor</code> photometric position angles as well as independent photometry computed with <code>HostPhot</code>.</li>
+								<li><strong>Distance Bias Projection:</strong> Tully-Fisher distances were projected under both photometric and kinematic parameter sets to isolate position-angle-driven biases and galaxy-to-galaxy scatter.</li>
 							</ul>
 
 							<hr class="major" />
 
-							<h2>Data &amp; Methodology</h2>
-							<p>
-								The sample includes over 200 nearby galaxies observed with IFS instruments such as MUSE and PMAS. Kinematic maps were
-								constructed to determine rotation curves and position angles, and were compared with photometric parameters from
-								the Siena Galaxy Atlas and HostPhot catalogs. Distance biases were calculated by projecting Tully-Fisher relations
-								under both parameter sets.
-							</p>
+							<h2>Key Findings &amp; Survey Recommendations</h2>
+							<ul>
+								<li><strong>Prevalence of Misalignment:</strong> Approximately <strong>28%</strong> of the 215 galaxies exhibit a misalignment greater than <strong>10&deg;</strong> between their photometric and kinematic position angles.</li>
+								<li><strong>Systematic Bias &amp; Dispersion:</strong> Across the full sample, photometric fiber placement introduces a small positive median distance bias of <strong>&approx; +1.98 Mpc</strong> with a skewed residual distribution driven by outliers and an overall standard deviation of <strong>19.35 Mpc</strong>.</li>
+								<li><strong>Impact of Misalignment:</strong> Misaligned galaxies (&gt; 10&deg;) exhibit roughly <strong>twice the distance dispersion</strong> of well-aligned galaxies.</li>
+								<li><strong>Practical Uncertainty Calibration for DESI:</strong> Because large-scale photometric surveys cannot obtain full IFS velocity fields for every target, we establish calibrated uncertainty recommendations for cosmological pipelines:</li>
+							</ul>
 
-							<div class="notice-box">
-								<h3>Note</h3>
+							<div class="table-wrapper">
+								<table>
+									<thead>
+										<tr>
+											<th>Sample Regime</th>
+											<th>PA Misalignment Condition</th>
+											<th>Recommended Fractional Distance Uncertainty</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td><strong>Global DESI-TF Survey</strong> (no individual kinematic PA)</td>
+											<td>Full population average</td>
+											<td><strong>&approx; 3.5%</strong></td>
+										</tr>
+										<tr>
+											<td><strong>Well-Aligned Subset</strong> (when kinematics available)</td>
+											<td>|&Delta;PA| &lt; 10&deg;</td>
+											<td><strong>&approx; 1%</strong></td>
+										</tr>
+										<tr>
+											<td><strong>Strongly Misaligned / Incomplete Systems</strong></td>
+											<td>|&Delta;PA| &gt; 10&deg;</td>
+											<td><strong>&approx; 10%</strong></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<hr class="major" />
+
+							<h2>Citation Information</h2>
+							<div class="citation-box">
 								<p>
-									This research is part of my M.S. thesis work and the manuscript is currently in preparation. More detailed figures, methodology,
-									and results will be shared once the paper is submitted and publicly available.
+									<strong>Formatted Citation:</strong><br />
+									Siwakoti, U., Galbany, L., Douglass, K. A., Amsellem, A. J., Weaver, B. A., et al. (2026).
+									&ldquo;Systematic uncertainties on DESI Tully-Fisher distances constrained with integral field spectroscopy.&rdquo;
+									<em>Astronomy &amp; Astrophysics</em>, 714, A325.
+									<a href="https://doi.org/10.1051/0004-6361/202659638" target="_blank" rel="noopener noreferrer">https://doi.org/10.1051/0004-6361/202659638</a>
 								</p>
+								<pre><code>@article{Siwakoti2026DESITF,
+  author  = {{Siwakoti}, Utsav and {Galbany}, Llu{\'i}s and {Douglass}, Kelly A. and {Amsellem}, Ariel J. and {Weaver}, Benjamin A. and others},
+  title   = "{Systematic uncertainties on DESI Tully-Fisher distances constrained with integral field spectroscopy}",
+  journal = {Astronomy \&amp; Astrophysics},
+  year    = {2026},
+  volume  = {714},
+  pages   = {A325},
+  doi     = {10.1051/0004-6361/202659638},
+  eprint  = {2608.26459},
+  archivePrefix = {arXiv},
+  primaryClass  = {astro-ph.GA}
+}</code></pre>
 							</div>
 
 							<h2>Keywords</h2>
 							<ul class="tag-list">
-								<li>Spiral galaxies</li>
-								<li>Photometric vs. kinematic axes</li>
 								<li>Tully-Fisher relation</li>
-								<li>DESI</li>
-								<li>Distance bias</li>
+								<li>DESI Peculiar Velocity Survey</li>
 								<li>Integral field spectroscopy</li>
+								<li>PISCO &amp; AMUSING</li>
+								<li>Photometric vs. kinematic position angles</li>
+								<li>Cosmological distance bias</li>
+								<li>Spiral galaxies</li>
 							</ul>
 
 							<ul class="actions">
 								<li><a href="../research.html#astronomy" class="button">&larr; Back to Astronomy &amp; Astrophysics</a></li>
+								<li><a href="https://www.aanda.org/articles/aa/pdf/2026/10/aa59638-26.pdf" target="_blank" rel="noopener noreferrer" class="button primary">Download Published PDF</a></li>
 							</ul>
 						</section>
 					</main>
@@ -138,8 +254,8 @@
 									<li><a href="../research.html">Research Overview</a></li>
 									<li><a href="../research.html#ai-sleep-medical">AI, Sleep Science &amp; Medical Physics</a></li>
 									<li><a href="../research.html#astronomy">Astronomy &amp; Astrophysics</a></li>
-									<li><a href="../research/jwst_miri_ngc253.html">JWST MIRI — NGC 253</a></li>
-									<li><a href="../research/tf.html">DESI Tully-Fisher Study</a></li>
+									<li><a href="../research/tf.html">DESI Tully-Fisher (A&amp;A 2026)</a></li>
+									<li><a href="../research/jwst_miri_ngc253.html">JWST Starbursts (NGC 253 &amp; M82)</a></li>
 									<li><a href="../research/ngc7293.html">NGC 7293 Helix Nebula</a></li>
 								</ul>
 							</li>
@@ -155,7 +271,7 @@
 							</li>
 							<li><a href="../stellar.html">Astrophotography</a></li>
 							<li><a href="../outreach.html">Outreach</a></li>
-							<li><a href="https://europa.eu/europass/eportfolio/screen/share/924da162-7e84-4e9f-9f6b-025b9ba741c2?lang=en" target="_blank" rel="noopener noreferrer">CV (Europass)</a></li>
+							<li><a href="../cv.html">CV</a></li>
 							<li><a href="../contact.html">Contact</a></li>
 						</ul>
 					</nav>
@@ -164,11 +280,11 @@
 						<header class="major">
 							<h2>Get in Touch</h2>
 						</header>
-						<p>Open to academic collaborations in sleep foundation models, physics-informed machine learning, medical physics, and astrophysics.</p>
+						<p>Physics PhD student working at the intersection of AI, sleep science, physics-informed machine learning, medical physics, and astrophysics.</p>
 						<ul class="contact">
 							<li class="icon solid fa-envelope"><a href="mailto:siwakotiutsav@ku.edu">siwakotiutsav@ku.edu</a></li>
 							<li class="icon solid fa-university"><a href="https://physics.ku.edu/people/utsav-siwakoti" target="_blank" rel="noopener noreferrer">Dept. of Physics &amp; Astronomy<br />University of Kansas</a></li>
-							<li class="icon solid fa-file-alt"><a href="https://europa.eu/europass/eportfolio/screen/share/924da162-7e84-4e9f-9f6b-025b9ba741c2?lang=en" target="_blank" rel="noopener noreferrer">Curriculum Vitae (Europass)</a></li>
+							<li class="icon solid fa-graduation-cap"><a href="https://scholar.google.is/citations?user=NhTQVXQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar Profile</a></li>
 						</ul>
 					</section>
 
