@@ -5,8 +5,9 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Research of Utsav Siwakoti (KU Physics PhD student, Dr. Daniel Tapia Takaki group &amp; KUMC AI Research Center): sleep foundation models, physics-informed machine learning, medical physics interests, DESI Tully-Fisher distances, and JWST starburst galaxies." />
+		<script>(function(){try{var t=localStorage.getItem('site-theme'),p=localStorage.getItem('site-palette');if(t==='dark')document.documentElement.classList.add('dark-mode');if(p&&p!=='default')document.documentElement.setAttribute('data-palette',p);}catch(e){}})();</script>
 		<link rel="stylesheet" href="assets/css/editorial.css?v=2.5" />
-		<link rel="stylesheet" href="assets/css/ku-theme-v25.css" />
+		<link rel="stylesheet" href="assets/css/ku-theme-v26.css" />
 	</head>
 	<body class="is-preload">
 		<a class="skip-link" href="#main-content">Skip to main content</a>
@@ -30,9 +31,14 @@
 								<li><a href="https://orcid.org/0000-0003-3633-0098" target="_blank" rel="noopener noreferrer" class="icon solid fa-id-card" aria-label="ORCID"><span class="label">ORCID</span></a></li>
 								<li><a href="https://www.youtube.com/@utsaved" target="_blank" rel="noopener noreferrer" class="icon brands fa-youtube" aria-label="YouTube"><span class="label">YouTube</span></a></li>
 							</ul>
-							<button type="button" id="toggle-theme" class="theme-toggle" aria-label="Toggle light and dark theme" aria-pressed="false">
-								<i class="fas fa-moon" aria-hidden="true"></i><span>Lights Off</span>
-							</button>
+							<div class="header-actions">
+								<button type="button" id="toggle-palette" class="theme-toggle palette-toggle" title="Palette: Classic (click to switch)" aria-label="Palette: Classic">
+									<span class="palette-swatch" aria-hidden="true"></span><span class="palette-label">Classic</span>
+								</button>
+								<button type="button" id="toggle-theme" class="theme-toggle" aria-label="Toggle light and dark theme" aria-pressed="false">
+									<i class="fas fa-moon" aria-hidden="true"></i><span>Lights Off</span>
+								</button>
+							</div>
 						</div>
 					</header>
 
@@ -423,6 +429,7 @@
 					<!-- Footer -->
 					<footer id="footer">
 						<p class="copyright">&copy; 2025–2026 Utsav Siwakoti. KU-themed adaptation of <a href="https://html5up.net/editorial" target="_blank" rel="noopener noreferrer">Editorial by HTML5 UP</a> (CCA 3.0).</p>
+						<p id="busuanzi_container_site_pv" class="visitor-counter" style="display:none;"><i class="fas fa-eye" aria-hidden="true"></i><span>Visits: <strong id="busuanzi_value_site_pv"></strong></span></p>
 					</footer>
 
 				</div>
@@ -436,7 +443,7 @@
 		<script src="assets/js/breakpoints.min.js"></script>
 		<script src="assets/js/util.js"></script>
 		<script src="assets/js/editorial-v25.js"></script>
-		<script src="assets/js/ku-site.js?v=2.5"></script>
+		<script src="assets/js/ku-site-v26.js"></script>
 
 	</body>
 </html>
