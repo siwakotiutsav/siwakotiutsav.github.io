@@ -1,22 +1,26 @@
 /* ==========================================================================
-   Shared Site Interactions for Utsav Siwakoti
-   - Dark / Light mode toggle (localStorage persisted)
+   Shared Site Interactions for Utsav Siwakoti (v2.6)
+   - Light / Dark mode toggle (localStorage persisted, zero-flash with <head>)
+   - 5-Palette Color Switcher (Classic, Imperial, Prism, Nebula, Forest)
    - Active navigation highlighting & submenu auto-open
-   - Accessible image lightbox (Outreach, Astrophotography, Research figures)
+   - Accessible image lightbox (Outreach, KU Outreach, Astrophotography, Figures)
+   - Subtle, privacy-friendly static visitor counter (Busuanzi, fails gracefully)
    ========================================================================== */
 
 (function () {
 	'use strict';
 
+	var root = document.documentElement;
+	var body = document.body;
+
 	/* 0. Ensure is-preload is always cleared promptly (prevents hidden sidebar on slow loads) */
-	if (document.body.classList.contains('is-preload')) {
+	if (body.classList.contains('is-preload')) {
 		window.setTimeout(function () {
-			document.body.classList.remove('is-preload');
+			body.classList.remove('is-preload');
 		}, 120);
 	}
 
-	/* 1. Theme Toggle (Default: Editorial Light; Toggleable to Dark Mode) */
-	var body = document.body;
+	/* 1. Theme Toggle (Light vs. Dark background brightness only) */
 	var storedTheme = null;
 	try {
 		storedTheme = localStorage.getItem('site-theme');
@@ -24,7 +28,8 @@
 		storedTheme = null;
 	}
 
-	if (storedTheme === 'dark') {
+	if (storedTheme === 'dark' || root.classList.contains('dark-mode')) {
+		root.classList.add('dark-mode');
 		body.classList.add('dark-mode');
 	}
 
@@ -42,6 +47,7 @@
 		updateThemeButton(toggleBtn);
 		toggleBtn.addEventListener('click', function () {
 			var isDark = body.classList.toggle('dark-mode');
+			root.classList.toggle('dark-mode', isDark);
 			try {
 				localStorage.setItem('site-theme', isDark ? 'dark' : 'light');
 			} catch (e) {
@@ -51,7 +57,73 @@
 		});
 	}
 
-	/* 2. Active Navigation Highlighting & Submenu Expansion */
+	/* 2. Color Palette Switcher (Independent of Light/Dark mode) */
+	var PALETTES = [
+		{ id: 'default', label: 'Classic' },
+		{ id: 'imperial', label: 'Imperial' },
+		{ id: 'prism', label: 'Prism' },
+		{ id: 'nebula', label: 'Nebula' },
+		{ id: 'emerald', label: 'Forest' }
+	];
+
+	function findPaletteIndex(id) {
+		for (var i = 0; i < PALETTES.length; i++) {
+			if (PALETTES[i].id === id) return i;
+		}
+		return 0;
+	}
+
+	var storedPalette = null;
+	try {
+		storedPalette = localStorage.getItem('site-palette');
+	} catch (e) {
+		storedPalette = null;
+	}
+
+	var currentPaletteIndex = findPaletteIndex(
+		storedPalette || root.getAttribute('data-palette') || 'default'
+	);
+
+	function applyPalette(index, persist) {
+		var entry = PALETTES[index] || PALETTES[0];
+		if (entry.id === 'default') {
+			root.removeAttribute('data-palette');
+		} else {
+			root.setAttribute('data-palette', entry.id);
+		}
+
+		if (persist) {
+			try {
+				localStorage.setItem('site-palette', entry.id);
+			} catch (e) {
+				/* ignore storage restrictions */
+			}
+		}
+
+		var paletteBtn = document.getElementById('toggle-palette');
+		if (paletteBtn) {
+			var nextEntry = PALETTES[(index + 1) % PALETTES.length];
+			var tooltip = 'Palette: ' + entry.label + ' (click for ' + nextEntry.label + ')';
+			paletteBtn.setAttribute('title', tooltip);
+			paletteBtn.setAttribute('aria-label', 'Palette: ' + entry.label);
+			var labelEl = paletteBtn.querySelector('.palette-label');
+			if (labelEl) {
+				labelEl.textContent = entry.label;
+			}
+		}
+	}
+
+	applyPalette(currentPaletteIndex, false);
+
+	var paletteBtn = document.getElementById('toggle-palette');
+	if (paletteBtn) {
+		paletteBtn.addEventListener('click', function () {
+			currentPaletteIndex = (currentPaletteIndex + 1) % PALETTES.length;
+			applyPalette(currentPaletteIndex, true);
+		});
+	}
+
+	/* 3. Active Navigation Highlighting & Submenu Expansion */
 	var currentPath = window.location.pathname.replace(/\/$/, '/index.html');
 	var menu = document.getElementById('menu');
 	if (menu) {
@@ -76,7 +148,7 @@
 		});
 	}
 
-	/* 3. Accessible Image Lightbox */
+	/* 4. Accessible Image Lightbox */
 	var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
 	if (triggers.length > 0) {
 		var overlay = document.createElement('div');
@@ -164,5 +236,18 @@
 			if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
 			if (e.key === 'ArrowRight') showImage(currentIndex + 1);
 		});
+	}
+
+	/* 5. Subtle Privacy-Friendly Visitor Counter (Busuanzi; fails gracefully if blocked) */
+	var counterContainer = document.getElementById('busuanzi_container_site_pv');
+	if (counterContainer && window.location.protocol.indexOf('http') === 0) {
+		var counterScript = document.createElement('script');
+		counterScript.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+		counterScript.async = true;
+		counterScript.referrerPolicy = 'no-referrer-when-downgrade';
+		counterScript.onerror = function () {
+			counterContainer.style.display = 'none';
+		};
+		document.body.appendChild(counterScript);
 	}
 })();
