@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Shared Site Interactions for Utsav Siwakoti (v2.6)
+   Shared Site Interactions for Utsav Siwakoti (v2.7)
    - Light / Dark mode toggle (localStorage persisted, zero-flash with <head>)
-   - 5-Palette Color Switcher (Classic, Imperial, Prism, Nebula, Forest)
+   - 10-Palette Color Switcher (Classic, Imperial, Prism, Nebula, Forest,
+     Ember, Arctic, Amber, Aurora, Sakura)
    - Active navigation highlighting & submenu auto-open
    - Accessible image lightbox (Outreach, KU Outreach, Astrophotography, Figures)
    - Subtle, privacy-friendly static visitor counter (Busuanzi, fails gracefully)
@@ -63,7 +64,12 @@
 		{ id: 'imperial', label: 'Imperial' },
 		{ id: 'prism', label: 'Prism' },
 		{ id: 'nebula', label: 'Nebula' },
-		{ id: 'emerald', label: 'Forest' }
+		{ id: 'emerald', label: 'Forest' },
+		{ id: 'crimson-gold', label: 'Ember' },
+		{ id: 'nordic', label: 'Arctic' },
+		{ id: 'solar', label: 'Amber' },
+		{ id: 'aurora', label: 'Aurora' },
+		{ id: 'rosewood', label: 'Sakura' }
 	];
 
 	function findPaletteIndex(id) {
